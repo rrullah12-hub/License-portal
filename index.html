@@ -7,12 +7,12 @@
   <link rel="icon" type="image/png" href="https://i.postimg.cc/zXPGPWKJ/Gemini-Generated-Image-ozadezozadezozad-cutout.png" />
   <link rel="shortcut icon" type="image/png" href="https://i.postimg.cc/zXPGPWKJ/Gemini-Generated-Image-ozadezozadezozad-cutout.png" />
   <link rel="apple-touch-icon" href="https://i.postimg.cc/zXPGPWKJ/Gemini-Generated-Image-ozadezozadezozad-cutout.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
+    *, *::before, *::after {
+      box-sizing: border-box;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -26,8 +26,13 @@
       flex-direction: column;
     }
 
-    /* Exact Top Header Shadow matching Image 1 */
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= HEADER ================= */
     .dlim-header {
+      width: 100%;
       background-color: #ffffff;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
       border-bottom: 1px solid #ececec;
@@ -35,14 +40,133 @@
       z-index: 30;
     }
 
-    /* Exact Pill Input Styling */
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-title {
+      color: #155227;
+      font-weight: 500;
+      font-size: 31px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      color: #e68a1e;
+      font-weight: 600;
+      font-size: 10.5px;
+      margin-top: 2px;
+    }
+
+    .brand-subrow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .brand-bar {
+      display: inline-block;
+      width: 28px;
+      height: 2.5px;
+      background-color: #e68a1e;
+      border-radius: 99px;
+    }
+
+    .brand-punjab {
+      color: #155227;
+      font-weight: 700;
+      font-size: 9.5px;
+    }
+
+    .menu-btn {
+      background: transparent;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      color: #111111;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .menu-btn:hover {
+      background-color: #f1f3f5;
+    }
+
+    /* ================= PUBLIC PORTAL ================= */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      padding: 48px 16px 64px;
+    }
+
+    .hero-heading-wrap {
+      max-width: 680px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .hero-heading {
+      margin: 0;
+      color: #155227;
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    .search-box-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .cnic-label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #2c333a;
+      margin-bottom: 8px;
+    }
+
+    .req-star {
+      color: #e53935;
+      font-weight: 700;
+    }
+
     .cnic-input {
       width: 100%;
       border-radius: 9999px;
       border: 1px solid #ced4da;
-      padding: 11px 22px;
+      padding: 12px 22px;
       font-size: 14.5px;
-      color: #333;
+      color: #333333;
       background-color: #ffffff;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -58,13 +182,19 @@
       box-shadow: 0 0 0 3px rgba(59, 151, 247, 0.15);
     }
 
-    /* Exact Blue Submit Button matching Reference */
+    .error-text {
+      color: #dc2626;
+      font-size: 12px;
+      font-weight: 500;
+      margin: 6px 0 0 14px;
+    }
+
     .btn-dlim-submit {
       background-color: #3b97f7;
       color: #ffffff;
       font-weight: 500;
       font-size: 14px;
-      padding: 8px 22px;
+      padding: 9px 24px;
       border-radius: 6px;
       border: none;
       cursor: pointer;
@@ -79,11 +209,69 @@
       transform: scale(0.98);
     }
 
-    /* Exact Verification Result Table matching Image 2 */
+    /* ================= RESULT SECTION ================= */
+    .result-section {
+      max-width: 540px;
+      margin: 36px auto 0;
+    }
+
+    .loader-wrap {
+      padding: 28px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-orbit-box {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .punjab-sonar-wave {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 2px solid rgba(27, 107, 50, 0.4);
+      animation: punjabSonarWave 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .punjab-orbit-ring {
+      position: absolute;
+      inset: 0;
+      width: 96px;
+      height: 96px;
+      animation: punjabOrbitRing 2.2s linear infinite;
+    }
+
+    .punjab-search-crest {
+      position: relative;
+      z-index: 10;
+      animation: punjabCrestPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes punjabCrestPulse {
+      0%, 100% { transform: scale(0.96); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes punjabOrbitRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes punjabSonarWave {
+      0% { transform: scale(0.82); opacity: 0.75; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
     .result-card-wrapper {
       background-color: #ffffff;
       padding: 18px 20px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
       border-radius: 4px;
     }
 
@@ -97,7 +285,7 @@
 
     .dlim-result-table td {
       border: 1px solid #000000;
-      padding: 6px 10px;
+      padding: 7px 10px;
       vertical-align: middle;
       line-height: 1.4;
     }
@@ -117,57 +305,313 @@
       word-break: break-word;
     }
 
-    /* Drawer Animation */
-    .drawer-backdrop {
-      transition: opacity 0.25s ease;
+    .back-btn-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
     }
+
+    .btn-back-home {
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #155227;
+      background-color: #ffffff;
+      border: 1px solid rgba(21, 82, 39, 0.35);
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s;
+    }
+
+    .btn-back-home:hover {
+      background-color: #f0fdf4;
+    }
+
+    .not-found-box {
+      background-color: #ffffff;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .not-found-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #fef2f2;
+      color: #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+    }
+
+    /* ================= TRUST BANNER ================= */
+    .trust-banner {
+      max-width: 540px;
+      margin: 42px auto 0;
+      text-align: center;
+      user-select: none;
+    }
+
+    .trust-pills {
+      color: #185a2c;
+      font-weight: 700;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .trust-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #5a6b7c;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ================= DRAWER & MODAL ================= */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+      z-index: 40;
+    }
+
     .drawer-panel {
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 300px;
+      max-width: 85vw;
+      background-color: #ffffff;
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+      z-index: 50;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    /* Punjab Nishan Searching Animation */
-    @keyframes punjabCrestPulse {
-      0%, 100% {
-        transform: scale(0.96);
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f3f5;
+    }
+
+    .drawer-nav {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1f2937;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .drawer-nav-btn:hover {
+      background-color: #f0fdf4;
+      color: #155227;
+    }
+
+    .modal-center {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      max-width: 380px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ================= ADMIN PANEL ================= */
+    .admin-container {
+      flex: 1;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+    }
+
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .admin-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background-color: #dcfce7;
+      color: #155227;
+      border-radius: 999px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 992px) {
+      .admin-grid {
+        grid-template-columns: 5fr 7fr;
       }
-      50% {
-        transform: scale(1.06);
+    }
+
+    .admin-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 576px) {
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
-    @keyframes punjabOrbitRing {
-      0% {
-        transform: rotate(0deg);
+    .adm-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    .adm-input {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .adm-input:focus {
+      border-color: #3b97f7;
+    }
+
+    .adm-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    .adm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .adm-table th {
+      background-color: #f9fafb;
+      color: #374151;
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .adm-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f3f4f6;
+      color: #1f2937;
+    }
+
+    .toast-bar {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #155227;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 0 16px;
+        height: 68px;
       }
-      100% {
-        transform: rotate(360deg);
+      .brand-title {
+        font-size: 26px;
+      }
+      .hero-heading {
+        font-size: 29px;
+      }
+      .main-container {
+        padding-top: 34px;
       }
     }
 
-    @keyframes punjabSonarWave {
-      0% {
-        transform: scale(0.82);
-        opacity: 0.75;
-      }
-      100% {
-        transform: scale(1.38);
-        opacity: 0;
-      }
-    }
-
-    .punjab-search-crest {
-      animation: punjabCrestPulse 1.5s ease-in-out infinite;
-    }
-
-    .punjab-orbit-ring {
-      animation: punjabOrbitRing 2.2s linear infinite;
-    }
-
-    .punjab-sonar-wave {
-      animation: punjabSonarWave 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-    }
-
-    /* Print Styling so user can cleanly print official verification slip */
     @media print {
       .no-print {
         display: none !important;
@@ -185,96 +629,70 @@
 <body>
 
   <!-- TOP NAVIGATION HEADER -->
-  <header class="dlim-header w-full">
-    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 h-[74px] flex items-center justify-between">
-      
-      <!-- Left: Custom Exact DLIM Punjab Emblem & Wordmark -->
-      <a href="#verify" onclick="switchView('public'); return false;" class="flex items-center gap-2.5 select-none group focus:outline-none">
-        <!-- Custom SVG Emblem mimicking Punjab Crest + DLIM Shield -->
-        <svg width="62" height="56" viewBox="0 0 120 108" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
-          <!-- Outer Left Wheat Stalks (Green) -->
+  <header class="dlim-header">
+    <div class="header-inner">
+      <!-- Left: DLIM Punjab Emblem & Wordmark -->
+      <a href="#verify" onclick="switchView('public'); return false;" class="brand-link">
+        <svg width="62" height="56" viewBox="0 0 120 108" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
           <g stroke="#1b6b32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#237a3b">
             <path d="M56 96 C32 90, 16 70, 18 42 C19 28, 26 18, 36 12" fill="none" stroke-width="2.5"/>
-            <!-- Left Wheat Grains -->
             <ellipse cx="22" cy="64" rx="5.5" ry="2.4" transform="rotate(-38 22 64)"/>
             <ellipse cx="18" cy="53" rx="5.5" ry="2.4" transform="rotate(-25 18 53)"/>
             <ellipse cx="18" cy="41" rx="5.5" ry="2.4" transform="rotate(-12 18 41)"/>
             <ellipse cx="21" cy="30" rx="5.5" ry="2.4" transform="rotate(8 21 30)"/>
             <ellipse cx="27" cy="20" rx="5.2" ry="2.2" transform="rotate(25 27 20)"/>
             <ellipse cx="34" cy="13" rx="4.8" ry="2.0" transform="rotate(40 34 13)"/>
-            <!-- Inner Left Grains -->
             <ellipse cx="31" cy="68" rx="5" ry="2.2" transform="rotate(-55 31 68)"/>
             <ellipse cx="26" cy="57" rx="5" ry="2.2" transform="rotate(-42 26 57)"/>
             <ellipse cx="25" cy="45" rx="5" ry="2.2" transform="rotate(-28 25 45)"/>
             <ellipse cx="28" cy="34" rx="5" ry="2.2" transform="rotate(-10 28 34)"/>
             <ellipse cx="34" cy="24" rx="4.8" ry="2.0" transform="rotate(10 34 24)"/>
           </g>
-
-          <!-- Outer Right Wheat Stalks (Green) -->
           <g stroke="#1b6b32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#237a3b">
             <path d="M64 96 C88 90, 104 70, 102 42 C101 28, 94 18, 84 12" fill="none" stroke-width="2.5"/>
-            <!-- Right Wheat Grains -->
             <ellipse cx="98" cy="64" rx="5.5" ry="2.4" transform="rotate(38 98 64)"/>
             <ellipse cx="102" cy="53" rx="5.5" ry="2.4" transform="rotate(25 102 53)"/>
             <ellipse cx="102" cy="41" rx="5.5" ry="2.4" transform="rotate(12 102 41)"/>
             <ellipse cx="99" cy="30" rx="5.5" ry="2.4" transform="rotate(-8 99 30)"/>
             <ellipse cx="93" cy="20" rx="5.2" ry="2.2" transform="rotate(-25 93 20)"/>
             <ellipse cx="86" cy="13" rx="4.8" ry="2.0" transform="rotate(-40 86 13)"/>
-            <!-- Inner Right Grains -->
             <ellipse cx="89" cy="68" rx="5" ry="2.2" transform="rotate(55 89 68)"/>
             <ellipse cx="94" cy="57" rx="5" ry="2.2" transform="rotate(42 94 57)"/>
             <ellipse cx="95" cy="45" rx="5" ry="2.2" transform="rotate(28 95 45)"/>
             <ellipse cx="92" cy="34" rx="5" ry="2.2" transform="rotate(10 92 34)"/>
             <ellipse cx="86" cy="24" rx="4.8" ry="2.0" transform="rotate(-10 86 24)"/>
           </g>
-
-          <!-- Bottom Crossed Stems & Ribbon -->
           <path d="M40 88 L80 102 M80 88 L40 102" stroke="#1b6b32" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M35 84 Q60 92 85 84" stroke="#d4a017" stroke-width="2.5" fill="none"/>
-
-          <!-- Top Crescent & Star -->
+          <path d="M35 84 Q60 92 85 84" stroke="#e68a1e" stroke-width="2.5" fill="none"/>
           <path d="M64 11 A 9 9 0 1 0 67 24 A 7.2 7.2 0 1 1 64 11 Z" fill="#1b6b32"/>
           <polygon points="66,13 67.3,16 70.5,16 68,17.8 69,20.8 66,19 63,20.8 64,17.8 61.5,16 64.7,16" fill="#1b6b32"/>
-
-          <!-- Central Circular Crest -->
           <circle cx="60" cy="54" r="26" fill="#ffffff" stroke="#1b6b32" stroke-width="2.5"/>
-          <circle cx="60" cy="54" r="22.5" fill="none" stroke="#d4a017" stroke-width="1.3"/>
-          
-          <!-- Wavy Rivers / Punjab Emblem Lines inside Lower Half -->
+          <circle cx="60" cy="54" r="22.5" fill="none" stroke="#e68a1e" stroke-width="1.3"/>
           <path d="M39 58 Q49 54 60 58 T81 58" stroke="#1b6b32" stroke-width="1.8" fill="none"/>
           <path d="M41 63 Q50 59 60 63 T79 63" stroke="#2d8a47" stroke-width="1.6" fill="none"/>
           <path d="M44 68 Q52 64 60 68 T76 68" stroke="#1b6b32" stroke-width="1.6" fill="none"/>
-          <path d="M48 73 Q54 70 60 73 T72 73" stroke="#d4a017" stroke-width="1.5" fill="none"/>
-
-          <!-- Center Text inside Crest -->
-          <text x="60" y="48" text-anchor="middle" fill="#185a2c" font-size="11.5" font-weight="800" letter-spacing="0.5">DLIM</text>
+          <path d="M48 73 Q54 70 60 73 T72 73" stroke="#e68a1e" stroke-width="1.5" fill="none"/>
+          <text x="60" y="48" text-anchor="middle" fill="#e68a1e" font-size="11" font-weight="800" letter-spacing="0.4">DLIMS</text>
         </svg>
 
-        <!-- Typography Next to Crest -->
-        <div class="flex flex-col leading-none">
-          <span class="text-[#1b6b32] font-normal tracking-tight text-[28px] sm:text-[31px]" style="font-family: 'Inter', sans-serif; letter-spacing: -0.02em;">
-            DLIM
-          </span>
-          <span class="text-[#d4a017] font-medium text-[9.5px] sm:text-[10.5px] mt-0.5 tracking-[0.01em]">
-            Driving License Information
-          </span>
-          <div class="flex items-center gap-1.5 mt-0.5">
-            <span class="inline-block w-7 h-[2px] bg-[#d4a017] rounded-full"></span>
-            <span class="text-[#1b6b32] font-semibold text-[8.5px] sm:text-[9px] tracking-tight">
-              Management Punjab
-            </span>
+        <div class="brand-text-wrap">
+          <span class="brand-title">DLIM</span>
+          <span class="brand-subtitle">Driving License Information</span>
+          <div class="brand-subrow">
+            <span class="brand-bar"></span>
+            <span class="brand-punjab">Management Punjab</span>
           </div>
         </div>
       </a>
 
-      <!-- Right: Hamburger Icon -->
-      <div class="flex items-center gap-3 no-print">
+      <!-- Right: Hamburger Menu Button -->
+      <div class="no-print">
         <button
           id="menuToggleBtn"
           onclick="toggleDrawer(true)"
-          aria-label="Open Navigation & Backend Admin Menu"
-          class="p-2.5 rounded-md text-[#111111] hover:bg-gray-100 active:bg-gray-200 transition-colors focus:outline-none"
-          title="Menu & Backend Admin Panel"
+          aria-label="Open Menu"
+          class="menu-btn"
+          title="Menu & Admin Panel"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -289,22 +707,19 @@
   <!-- ===================================================================== -->
   <!-- VIEW 1: PUBLIC VERIFICATION PORTAL                                    -->
   <!-- ===================================================================== -->
-  <main id="publicVerificationView" class="flex-1 w-full px-4 pt-12 sm:pt-14 pb-16">
-    
-    <!-- Centered Main Heading -->
-    <div class="max-w-2xl mx-auto text-center mb-10 sm:mb-12">
-      <h1 class="text-[#155227] font-bold text-[30px] sm:text-[42px] leading-[1.18] tracking-[-0.015em]">
+  <main id="publicVerificationView" class="main-container">
+    <div class="hero-heading-wrap">
+      <h1 class="hero-heading">
         Welcome To Online<br />
         Verification Services
       </h1>
     </div>
 
-    <!-- Centered CNIC Search Form -->
-    <div class="max-w-[540px] mx-auto no-print">
+    <div class="search-box-wrap no-print">
       <form id="verificationForm" onsubmit="handleVerifySubmit(event)" novalidate>
-        <div class="mb-4">
-          <label for="cnicInput" class="block text-[14.5px] font-medium text-[#2c333a] mb-2">
-            CNIC Number <span class="text-[#e53935] font-bold">*</span>
+        <div class="form-group">
+          <label for="cnicInput" class="cnic-label">
+            CNIC Number <span class="req-star">*</span>
           </label>
           <input
             type="text"
@@ -317,87 +732,34 @@
             class="cnic-input"
             oninput="this.value = this.value.replace(/[^0-9]/g, '')"
           />
-          <p id="inputErrorMsg" class="hidden text-xs text-red-600 mt-1.5 pl-3 font-medium"></p>
+          <p id="inputErrorMsg" class="error-text hidden"></p>
         </div>
 
-        <div class="mt-3">
-          <button type="submit" class="btn-dlim-submit">
-            Submit
-          </button>
+        <div>
+          <button type="submit" class="btn-dlim-submit">Submit</button>
         </div>
       </form>
     </div>
 
-    <!-- Dynamic Search Result Section -->
-    <div id="resultSection" class="hidden max-w-[540px] mx-auto mt-10 transition-all duration-300">
-      
-      <!-- Punjab Nishan Searching Animation State (Only Emblem Animation, No Text) -->
-      <div id="searchingLoader" class="hidden py-8 px-4 flex items-center justify-center">
-        <div class="relative w-24 h-24 flex items-center justify-center">
-          <!-- Expanding Sonar Ring -->
-          <span class="punjab-sonar-wave absolute inset-1 rounded-full border-2 border-[#1b6b32]/40"></span>
-
-          <!-- Rotating Outer Dashed Gold & Green Ring -->
-          <svg class="punjab-orbit-ring absolute inset-0 w-24 h-24" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="48" cy="48" r="44" stroke="#d4a017" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+    <!-- Search Result Section -->
+    <div id="resultSection" class="result-section hidden">
+      <!-- Loader -->
+      <div id="searchingLoader" class="loader-wrap hidden">
+        <div class="loader-orbit-box">
+          <span class="punjab-sonar-wave"></span>
+          <svg class="punjab-orbit-ring" viewBox="0 0 96 96" fill="none">
+            <circle cx="48" cy="48" r="44" stroke="#e68a1e" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
             <path d="M48 4 A44 44 0 0 1 92 48" stroke="#1b6b32" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
-
-          <!-- Animated Punjab DLIM Crest (Punjab Nishan) -->
-          <svg width="68" height="62" viewBox="0 0 120 108" fill="none" xmlns="http://www.w3.org/2000/svg" class="punjab-search-crest relative z-10">
-            <!-- Left Wheat Stalks -->
-            <g stroke="#1b6b32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#237a3b">
-              <path d="M56 96 C32 90, 16 70, 18 42 C19 28, 26 18, 36 12" fill="none" stroke-width="2.5"/>
-              <ellipse cx="22" cy="64" rx="5.5" ry="2.4" transform="rotate(-38 22 64)"/>
-              <ellipse cx="18" cy="53" rx="5.5" ry="2.4" transform="rotate(-25 18 53)"/>
-              <ellipse cx="18" cy="41" rx="5.5" ry="2.4" transform="rotate(-12 18 41)"/>
-              <ellipse cx="21" cy="30" rx="5.5" ry="2.4" transform="rotate(8 21 30)"/>
-              <ellipse cx="27" cy="20" rx="5.2" ry="2.2" transform="rotate(25 27 20)"/>
-              <ellipse cx="34" cy="13" rx="4.8" ry="2.0" transform="rotate(40 34 13)"/>
-              <ellipse cx="31" cy="68" rx="5" ry="2.2" transform="rotate(-55 31 68)"/>
-              <ellipse cx="26" cy="57" rx="5" ry="2.2" transform="rotate(-42 26 57)"/>
-              <ellipse cx="25" cy="45" rx="5" ry="2.2" transform="rotate(-28 25 45)"/>
-              <ellipse cx="28" cy="34" rx="5" ry="2.2" transform="rotate(-10 28 34)"/>
-              <ellipse cx="34" cy="24" rx="4.8" ry="2.0" transform="rotate(10 34 24)"/>
-            </g>
-
-            <!-- Right Wheat Stalks -->
-            <g stroke="#1b6b32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#237a3b">
-              <path d="M64 96 C88 90, 104 70, 102 42 C101 28, 94 18, 84 12" fill="none" stroke-width="2.5"/>
-              <ellipse cx="98" cy="64" rx="5.5" ry="2.4" transform="rotate(38 98 64)"/>
-              <ellipse cx="102" cy="53" rx="5.5" ry="2.4" transform="rotate(25 102 53)"/>
-              <ellipse cx="102" cy="41" rx="5.5" ry="2.4" transform="rotate(12 102 41)"/>
-              <ellipse cx="99" cy="30" rx="5.5" ry="2.4" transform="rotate(-8 99 30)"/>
-              <ellipse cx="93" cy="20" rx="5.2" ry="2.2" transform="rotate(-25 93 20)"/>
-              <ellipse cx="86" cy="13" rx="4.8" ry="2.0" transform="rotate(-40 86 13)"/>
-              <ellipse cx="89" cy="68" rx="5" ry="2.2" transform="rotate(55 89 68)"/>
-              <ellipse cx="94" cy="57" rx="5" ry="2.2" transform="rotate(42 94 57)"/>
-              <ellipse cx="95" cy="45" rx="5" ry="2.2" transform="rotate(28 95 45)"/>
-              <ellipse cx="92" cy="34" rx="5" ry="2.2" transform="rotate(10 92 34)"/>
-              <ellipse cx="86" cy="24" rx="4.8" ry="2.0" transform="rotate(-10 86 24)"/>
-            </g>
-
-            <!-- Bottom Crossed Stems & Gold Ribbon -->
-            <path d="M40 88 L80 102 M80 88 L40 102" stroke="#1b6b32" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M35 84 Q60 92 85 84" stroke="#d4a017" stroke-width="2.5" fill="none"/>
-
-            <!-- Top Crescent & Star -->
+          <svg width="64" height="58" viewBox="0 0 120 108" fill="none" class="punjab-search-crest">
+            <circle cx="60" cy="54" r="26" fill="#ffffff" stroke="#1b6b32" stroke-width="3"/>
             <path d="M64 11 A 9 9 0 1 0 67 24 A 7.2 7.2 0 1 1 64 11 Z" fill="#1b6b32"/>
-            <polygon points="66,13 67.3,16 70.5,16 68,17.8 69,20.8 66,19 63,20.8 64,17.8 61.5,16 64.7,16" fill="#1b6b32"/>
-
-            <!-- Central Circular Crest -->
-            <circle cx="60" cy="54" r="26" fill="#ffffff" stroke="#1b6b32" stroke-width="2.5"/>
-            <circle cx="60" cy="54" r="22.5" fill="none" stroke="#d4a017" stroke-width="1.3"/>
-            <path d="M39 58 Q49 54 60 58 T81 58" stroke="#1b6b32" stroke-width="1.8" fill="none"/>
-            <path d="M41 63 Q50 59 60 63 T79 63" stroke="#2d8a47" stroke-width="1.6" fill="none"/>
-            <path d="M44 68 Q52 64 60 68 T76 68" stroke="#1b6b32" stroke-width="1.6" fill="none"/>
-            <path d="M48 73 Q54 70 60 73 T72 73" stroke="#d4a017" stroke-width="1.5" fill="none"/>
-            <text x="60" y="48" text-anchor="middle" fill="#185a2c" font-size="11.5" font-weight="800" letter-spacing="0.5">DLIM</text>
+            <text x="60" y="58" text-anchor="middle" fill="#155227" font-size="13" font-weight="800">DLIM</text>
           </svg>
         </div>
       </div>
 
-      <!-- Found Record Table Container -->
+      <!-- Found Record Table -->
       <div id="foundRecordContainer" class="hidden">
         <div class="result-card-wrapper">
           <table class="dlim-result-table" aria-label="Driving License Verification Result">
@@ -446,61 +808,46 @@
           </table>
         </div>
 
-        <!-- Single Back to Home Button (Hidden on print) -->
-        <div class="flex items-center justify-center mt-4 no-print">
-          <button
-            type="button"
-            onclick="clearSearchResult()"
-            class="px-5 py-2 text-[13px] font-medium text-[#155227] bg-white hover:bg-green-50 border border-[#155227]/30 rounded-md shadow-xs flex items-center gap-1.5 transition-colors"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            Back to Home
+        <div class="back-btn-row no-print">
+          <button type="button" onclick="clearSearchResult()" class="btn-back-home">
+            &larr; Back to Home
           </button>
         </div>
       </div>
 
-      <!-- Not Found Alert Container -->
-      <div id="notFoundContainer" class="hidden bg-white border border-red-200 rounded-lg p-5 shadow-sm text-center">
-        <div class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-2.5">
+      <!-- Not Found Box -->
+      <div id="notFoundContainer" class="not-found-box hidden">
+        <div class="not-found-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="12" y1="8" x2="12" y2="12"></line>
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
           </svg>
         </div>
-        <h3 class="text-sm font-bold text-gray-900">No Driving License Record Found</h3>
-        <p class="text-xs text-gray-600 mt-1">
-          CNIC <span id="notFoundCnicText" class="font-mono font-semibold text-gray-900"></span> does not exist in the DLIM Punjab database.
+        <h3 style="margin:0; font-size:14px; font-weight:700; color:#111827;">No Driving License Record Found</h3>
+        <p style="margin:6px 0 0; font-size:12.5px; color:#4b5563;">
+          CNIC <strong id="notFoundCnicText" style="font-family:monospace; color:#111827;"></strong> does not exist in the DLIM Punjab database.
         </p>
       </div>
-
     </div>
 
-    <!-- Always-Visible Trust Banner -->
-    <div class="max-w-[540px] mx-auto mt-10 text-center select-none">
-      <!-- • Secure  • Fast  • Reliable -->
-      <div class="text-[#185a2c] font-bold text-[16px] sm:text-[17px] tracking-tight flex items-center justify-center gap-3">
+    <!-- Trust Banner -->
+    <div class="trust-banner">
+      <div class="trust-pills">
         <span>&bull; Secure</span>
         <span>&bull; Fast</span>
         <span>&bull; Reliable</span>
       </div>
 
-      <!-- Three Vertical Trust Indicators -->
-      <div class="mt-3.5 flex flex-col items-center justify-center gap-2 text-[12.5px] font-medium text-[#5a6b7c]">
-        <!-- Digital Security -->
-        <div class="flex items-center gap-1.5">
+      <div class="trust-list">
+        <div class="trust-item">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
             <path d="M12 2L4 5V11.09C4 16.14 7.41 20.85 12 22C16.59 20.85 20 16.14 20 11.09V5L12 2Z" fill="#2b7de9"/>
-            <path d="M12 2V22C16.59 20.85 20 16.14 20 11.09V5L12 2Z" fill="#1a5fb4"/>
           </svg>
           <span>Digital Security</span>
         </div>
 
-        <!-- 24/7 Available -->
-        <div class="flex items-center gap-1.5">
+        <div class="trust-item">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d9534f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
             <polyline points="12 7 12 12 15 14"></polyline>
@@ -508,8 +855,7 @@
           <span>24/7 Available</span>
         </div>
 
-        <!-- Global Access -->
-        <div class="flex items-center gap-1.5">
+        <div class="trust-item">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b97f7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -522,145 +868,73 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: INTEGRATED BACKEND / ADMIN DATABASE MANAGEMENT PANEL          -->
+  <!-- VIEW 2: ADMIN DATABASE MANAGEMENT PANEL                               -->
   <!-- ===================================================================== -->
-  <section id="adminBackendView" class="hidden flex-1 w-full max-w-[1240px] mx-auto px-4 sm:px-8 py-8">
-    
-    <!-- Top Admin Header -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-200">
+  <section id="adminBackendView" class="admin-container hidden">
+    <div class="admin-topbar">
       <div>
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-green-100 text-[#155227] rounded-full">
-            Admin Control Panel
-          </span>
-          <span class="text-xs text-gray-500">Authenticated Session</span>
-        </div>
-        <h2 class="text-2xl font-bold text-gray-900 mt-1">DLIM License Records Management</h2>
-        <p class="text-sm text-gray-600">Add, edit, or delete citizen driving license records. Changes reflect immediately on the public verification page.</p>
+        <span class="admin-badge">Admin Control Panel</span>
+        <h2 style="margin:6px 0 4px; font-size:22px; color:#111827;">DLIM License Records Management</h2>
+        <p style="margin:0; font-size:13.5px; color:#4b5563;">Add, edit, or delete driving license records.</p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <button
-          onclick="switchView('public')"
-          class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-1.5"
-        >
-          <span>&larr; Home (Verification)</span>
-        </button>
-        <button
-          onclick="handleAdminLogout()"
-          class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-            <polyline points="16 17 21 12 16 7"></polyline>
-            <line x1="21" y1="12" x2="9" y2="12"></line>
-          </svg>
-          <span>Logout</span>
-        </button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button onclick="switchView('public')" class="btn-back-home">&larr; Home (Verification)</button>
+        <button onclick="handleAdminLogout()" style="padding:8px 16px; font-size:13.5px; font-weight:500; color:#fff; background:#dc2626; border:none; border-radius:6px; cursor:pointer;">Logout</button>
       </div>
     </div>
 
-    <!-- Admin Toast Banner -->
-    <div id="adminToast" class="hidden mt-4 px-4 py-3 rounded-lg bg-green-50 border border-green-200 text-[#155227] text-sm font-medium flex items-center justify-between">
+    <div id="adminToast" class="toast-bar hidden">
       <span id="adminToastMsg">Record saved successfully.</span>
-      <button onclick="document.getElementById('adminToast').classList.add('hidden')" class="text-green-800 font-bold">&times;</button>
+      <button onclick="document.getElementById('adminToast').classList.add('hidden')" style="background:none; border:none; font-size:18px; font-weight:700; color:#155227; cursor:pointer;">&times;</button>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
-      
-      <!-- Left Column: Add / Edit License Record Form (5 cols) -->
-      <div class="lg:col-span-5 bg-white rounded-xl border border-gray-200 shadow-sm p-5 sm:p-6 h-fit">
-        <div class="flex items-center justify-between mb-4">
-          <h3 id="formModeTitle" class="text-base font-bold text-gray-900">Add New License Record</h3>
-          <button
-            type="button"
-            id="cancelEditBtn"
-            onclick="resetAdminForm()"
-            class="hidden text-xs text-red-600 hover:underline font-medium"
-          >
-            Cancel Edit
-          </button>
+    <div class="admin-grid">
+      <!-- Left: Add / Edit Form -->
+      <div class="admin-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+          <h3 id="formModeTitle" style="margin:0; font-size:16px; color:#111827;">Add New License Record</h3>
+          <button type="button" id="cancelEditBtn" onclick="resetAdminForm()" class="hidden" style="background:none; border:none; color:#dc2626; font-size:12px; font-weight:600; cursor:pointer;">Cancel Edit</button>
         </div>
 
-        <form id="adminRecordForm" onsubmit="handleSaveRecord(event)" class="space-y-3.5">
+        <form id="adminRecordForm" onsubmit="handleSaveRecord(event)" style="display:flex; flex-direction:column; gap:12px;">
           <input type="hidden" id="editOriginalCnic" value="" />
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="form-row-2">
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">CNIC (13 Digits, No Dash) *</label>
-              <input
-                type="text"
-                id="adm-cnic"
-                required
-                maxlength="13"
-                placeholder="e.g. 3310573657657"
-                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-              />
+              <label class="adm-label">CNIC (13 Digits) *</label>
+              <input type="text" id="adm-cnic" required maxlength="13" placeholder="3310573657657" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="adm-input" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">License Number *</label>
-              <input
-                type="text"
-                id="adm-licenseNumber"
-                required
-                placeholder="e.g. DL-27810920010"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-              />
+              <label class="adm-label">License Number *</label>
+              <input type="text" id="adm-licenseNumber" required placeholder="DL-27810920010" class="adm-input" />
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="form-row-2">
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
-              <input
-                type="text"
-                id="adm-name"
-                required
-                placeholder="e.g. Majid Saleem"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-              />
+              <label class="adm-label">Full Name *</label>
+              <input type="text" id="adm-name" required placeholder="Majid Saleem" class="adm-input" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Father/Husband Name *</label>
-              <input
-                type="text"
-                id="adm-fatherName"
-                required
-                placeholder="e.g. Muhammad Saleem"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-              />
+              <label class="adm-label">Father/Husband Name *</label>
+              <input type="text" id="adm-fatherName" required placeholder="Muhammad Saleem" class="adm-input" />
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">City / Address *</label>
-            <input
-              type="text"
-              id="adm-address"
-              required
-              placeholder="e.g. PO 530 Chak # Tehsil Samundri District Faisalabad"
-              class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-            />
+            <label class="adm-label">City / Address *</label>
+            <input type="text" id="adm-address" required placeholder="PO 530 Chak # Tehsil Samundri District Faisalabad" class="adm-input" />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="form-row-2">
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Date of Birth (DD-MM-YYYY) *</label>
-              <input
-                type="text"
-                id="adm-dob"
-                required
-                placeholder="e.g. 13-10-1990"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-              />
+              <label class="adm-label">DOB (DD-MM-YYYY) *</label>
+              <input type="text" id="adm-dob" required placeholder="13-10-1990" class="adm-input" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Blood Group</label>
-              <select
-                id="adm-bloodGroup"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-[#3b97f7]"
-              >
+              <label class="adm-label">Blood Group</label>
+              <select id="adm-bloodGroup" class="adm-input">
                 <option value="N/A">N/A</option>
                 <option value="A+">A+</option>
                 <option value="A-">A-</option>
@@ -675,256 +949,148 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">Vehicle Category *</label>
-            <input
-              type="text"
-              id="adm-category"
-              required
-              value="M.CYCLE+M.CAR/JEEP ONLY"
-              placeholder="e.g. M.CYCLE+M.CAR/JEEP ONLY"
-              class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-            />
+            <label class="adm-label">Vehicle Category *</label>
+            <input type="text" id="adm-category" required value="M.CYCLE+M.CAR/JEEP ONLY" class="adm-input" />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="form-row-2">
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Issue Date (DD-MM-YYYY) *</label>
-              <input
-                type="text"
-                id="adm-issueDate"
-                required
-                placeholder="e.g. 13-06-2019"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-              />
+              <label class="adm-label">Issue Date (DD-MM-YYYY) *</label>
+              <input type="text" id="adm-issueDate" required placeholder="13-06-2019" class="adm-input" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Expiry Date (DD-MM-YYYY) *</label>
-              <input
-                type="text"
-                id="adm-expiryDate"
-                required
-                placeholder="e.g. 13-06-2029"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-              />
+              <label class="adm-label">Expiry Date (DD-MM-YYYY) *</label>
+              <input type="text" id="adm-expiryDate" required placeholder="13-06-2029" class="adm-input" />
             </div>
           </div>
 
-          <div class="pt-2 flex items-center gap-2">
-            <button
-              type="submit"
-              id="saveRecordBtn"
-              class="flex-1 bg-[#3b97f7] hover:bg-[#2684e8] text-white font-semibold text-sm py-2.5 px-4 rounded-lg transition-colors"
-            >
-              Save Record to Database
-            </button>
-            <button
-              type="button"
-              onclick="resetDefaultDatabase()"
-              title="Reset to default pre-seeded Punjab records"
-              class="px-3 py-2.5 text-xs font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
-            >
-              Reset Defaults
-            </button>
+          <div style="display:flex; gap:8px; margin-top:6px;">
+            <button type="submit" id="saveRecordBtn" class="btn-dlim-submit" style="flex:1; padding:10px 16px;">Save Record to Database</button>
+            <button type="button" onclick="resetAdminForm()" style="padding:10px 16px; font-size:13.5px; background:#f3f4f6; color:#374151; border:none; border-radius:6px; cursor:pointer;">Clear</button>
           </div>
         </form>
       </div>
 
-      <!-- Right Column: Stored License Database Table (7 cols) -->
-      <div class="lg:col-span-7 bg-white rounded-xl border border-gray-200 shadow-sm p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <!-- Right: Records Table -->
+      <div class="admin-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
           <div>
-            <h3 class="text-base font-bold text-gray-900">
-              Stored Citizen Records (<span id="recordCountBadge">0</span>)
-            </h3>
-            <p class="text-xs text-gray-500">Click "Verify Live" on any record to preview its exact verification banner.</p>
+            <h3 style="margin:0; font-size:16px; color:#111827;">Stored License Records (<span id="recordCount">0</span>)</h3>
+            <p style="margin:3px 0 0; font-size:12px; color:#6b7280;">Test CNIC: <strong>3310573657657</strong></p>
           </div>
-          <div class="relative w-full sm:w-60">
-            <input
-              type="text"
-              id="adminSearchFilter"
-              oninput="renderAdminTable()"
-              placeholder="Filter by CNIC, Name, License..."
-              class="w-full pl-8 pr-3 py-1.5 text-xs border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-            />
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" class="absolute left-2.5 top-2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="adminSearchFilter" oninput="renderAdminRecordsTable()" placeholder="Search CNIC or Name..." class="adm-input" style="width:170px; padding:6px 10px; font-size:12.5px;" />
+            <button type="button" onclick="resetSampleDatabase()" style="padding:6px 10px; font-size:12px; background:#f3f4f6; color:#374151; border:1px solid #d1d5db; border-radius:6px; cursor:pointer;">Reset Data</button>
           </div>
         </div>
 
-        <div class="overflow-x-auto border border-gray-200 rounded-lg">
-          <table class="w-full text-left border-collapse text-xs">
+        <div class="adm-table-wrap">
+          <table class="adm-table">
             <thead>
-              <tr class="bg-gray-50 border-b border-gray-200 text-gray-600 font-semibold uppercase">
-                <th class="py-2.5 px-3">CNIC / License</th>
-                <th class="py-2.5 px-3">Holder Details</th>
-                <th class="py-2.5 px-3">Validity</th>
-                <th class="py-2.5 px-3 text-right">Actions</th>
+              <tr>
+                <th>CNIC</th>
+                <th>Name</th>
+                <th>License #</th>
+                <th>Expiry</th>
+                <th style="text-align:right;">Actions</th>
               </tr>
             </thead>
-            <tbody id="adminRecordsTbody" class="divide-y divide-gray-200">
-              <!-- Populated dynamically via JS -->
-            </tbody>
+            <tbody id="adminRecordsTbody"></tbody>
           </table>
         </div>
       </div>
-
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- PAGE FOOTER WITH RED HORIZONTAL LINE                                  -->
+  <!-- DRAWER MENU & ADMIN LOGIN MODAL                                       -->
   <!-- ===================================================================== -->
-  <footer class="w-full mt-auto bg-white">
-    <div class="w-full h-[2px] bg-[#e53935]"></div>
-    <div class="max-w-[1380px] mx-auto px-4 py-4 text-center text-[13px] font-medium text-[#2c333a]">
-      Copyright &copy; 2026 Punjab DLIMS | Verify Your License
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- SLIDE-OUT NAVIGATION DRAWER (Only Home & Admin Login)                 -->
-  <!-- ===================================================================== -->
-  <div id="navDrawerWrapper" class="fixed inset-0 z-50 hidden no-print">
-    <!-- Backdrop -->
-    <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="drawer-backdrop fixed inset-0 bg-black/40 opacity-0"></div>
-    
-    <!-- Right Slide-out Drawer -->
-    <aside id="drawerPanel" class="drawer-panel fixed top-0 right-0 h-full w-72 max-w-[82vw] bg-white shadow-2xl translate-x-full flex flex-col">
-      <!-- Drawer Top Header -->
-      <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#1b6b32]"></span>
-          <span class="font-bold text-sm text-gray-900">Menu</span>
-        </div>
-        <button onclick="toggleDrawer(false)" class="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 text-lg leading-none">&times;</button>
+  <div id="navDrawerBackdrop" onclick="toggleDrawer(false)" class="overlay-backdrop hidden no-print"></div>
+  <aside id="navDrawer" class="drawer-panel hidden no-print">
+    <div>
+      <div class="drawer-header">
+        <span style="font-weight:700; font-size:16px; color:#155227;">DLIM Portal Menu</span>
+        <button onclick="toggleDrawer(false)" style="background:none; border:none; font-size:22px; color:#6b7280; cursor:pointer;">&times;</button>
       </div>
 
-      <!-- Navigation Links (ONLY Home & Admin Login) -->
-      <nav class="p-4 space-y-2">
-        <button
-          onclick="switchView('public'); toggleDrawer(false);"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold text-gray-800 hover:bg-green-50 hover:text-[#155227] transition-colors text-left"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-          <span>Home</span>
+      <nav class="drawer-nav">
+        <button onclick="switchView('public'); toggleDrawer(false);" class="drawer-nav-btn">
+          <span>&#128269;</span>
+          <span>License Verification</span>
         </button>
-
-        <button
-          onclick="toggleDrawer(false); openAdminAccess();"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors text-left"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span>Admin Login</span>
+        <button onclick="openAdminLoginModal(); toggleDrawer(false);" class="drawer-nav-btn">
+          <span>&#128274;</span>
+          <span>Admin Dashboard</span>
+        </button>
+        <button onclick="window.print()" class="drawer-nav-btn">
+          <span>&#128424;</span>
+          <span>Print Verification Slip</span>
         </button>
       </nav>
-    </aside>
-  </div>
+    </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL: ADMIN LOGIN SCREEN                                             -->
-  <!-- ===================================================================== -->
-  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/50 no-print">
-    <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm overflow-hidden">
-      <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#155227]"></span>
-          <h3 class="font-bold text-base text-gray-900">Admin Login</h3>
-        </div>
-        <button onclick="toggleLoginModal(false)" class="p-1 text-gray-500 hover:bg-gray-100 rounded-md text-xl leading-none">&times;</button>
+    <div style="padding-top:14px; border-top:1px solid #f1f3f5; font-size:11.5px; color:#9ca3af;">
+      DLIM Punjab Online Verification Interface
+    </div>
+  </aside>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="modal-center hidden no-print">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+        <h3 style="margin:0; font-size:16px; color:#111827;">Admin Login</h3>
+        <button onclick="closeAdminLoginModal()" style="background:none; border:none; font-size:22px; color:#6b7280; cursor:pointer;">&times;</button>
       </div>
 
-      <form onsubmit="handleAdminLoginSubmit(event)" class="p-5 space-y-4">
-        <div id="loginErrorBox" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
-          Invalid username or password.
-        </div>
-
+      <form onsubmit="handleAdminLogin(event)" style="display:flex; flex-direction:column; gap:12px;">
         <div>
-          <label for="loginUsername" class="block text-xs font-semibold text-gray-700 mb-1">Username</label>
-          <input
-            type="text"
-            id="loginUsername"
-            required
-            autocomplete="off"
-            placeholder="Enter admin username"
-            class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-          />
+          <label class="adm-label">Admin Username</label>
+          <input type="text" id="adminUserInput" required placeholder="admin" class="adm-input" />
         </div>
-
         <div>
-          <label for="loginPassword" class="block text-xs font-semibold text-gray-700 mb-1">Password</label>
-          <input
-            type="password"
-            id="loginPassword"
-            required
-            placeholder="Enter admin password"
-            class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b97f7]"
-          />
+          <label class="adm-label">Password</label>
+          <input type="password" id="adminPassInput" required placeholder="••••••••" class="adm-input" />
         </div>
-
-        <button
-          type="submit"
-          class="w-full bg-[#155227] hover:bg-[#10411e] text-white font-semibold text-sm py-2.5 rounded-lg transition-colors"
-        >
-          Login to Admin Panel
+        <p id="adminLoginError" class="hidden" style="margin:0; font-size:12px; color:#dc2626; font-weight:500;"></p>
+        <p style="margin:0; font-size:11.5px; color:#6b7280;">Demo login: <strong>admin</strong> / <strong>dlim123</strong></p>
+        <button type="submit" style="width:100%; padding:10px; background:#155227; color:#fff; border:none; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer;">
+          Sign In
         </button>
       </form>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC & LOCAL DATABASE ENGINE                             -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
   <!-- ===================================================================== -->
   <script>
-    const STORAGE_KEY = 'dlim_punjab_licenses_v3';
-    const ADMIN_AUTH_KEY = 'dlim_punjab_admin_logged_in';
+    const STORAGE_KEY = 'dlim_punjab_records_v1';
+    const ADMIN_AUTH_KEY = 'dlim_admin_logged_in';
 
-    // Default pre-seeded records
     const DEFAULT_RECORDS = [
       {
         cnic: '3310573657657',
         name: 'Majid Saleem',
         fatherName: 'Muhammad Saleem',
-        address: 'PO 530 Chak # Tehsil Samundri District Faisalabad.',
+        address: 'PO 530 Chak # Tehsil Samundri District Faisalabad',
         licenseNumber: 'DL-27810920010',
         dob: '13-10-1990',
         bloodGroup: 'N/A',
         category: 'M.CYCLE+M.CAR/JEEP ONLY',
         issueDate: '13-06-2019',
         expiryDate: '13-06-2029'
-      },
-      {
-        cnic: '3520212345671',
-        name: 'Asadullah Khan',
-        fatherName: 'Muhammad Tariq Khan',
-        address: 'House 18, Street 4, Johar Town, Lahore.',
-        licenseNumber: 'LH-45198203412',
-        dob: '15-05-1992',
-        bloodGroup: 'B+',
-        category: 'M.CYCLE+M.CAR/JEEP ONLY',
-        issueDate: '20-08-2021',
-        expiryDate: '20-08-2031'
       }
     ];
 
-    let searchTimer = null;
-
-    // Initialize or retrieve database from localStorage
-    function getRecords() {
+    function loadRecords() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_RECORDS));
           return [...DEFAULT_RECORDS];
         }
-        return JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_RECORDS];
       } catch (e) {
         return [...DEFAULT_RECORDS];
       }
@@ -932,200 +1098,169 @@
 
     function saveRecords(records) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      renderAdminTable();
     }
 
-    // Public Verification Form Submit Handler with Searching Animation
-    function handleVerifySubmit(event) {
-      event.preventDefault();
-      const inputEl = document.getElementById('cnicInput');
-      const errorEl = document.getElementById('inputErrorMsg');
-      const resultSection = document.getElementById('resultSection');
-      const searchingLoader = document.getElementById('searchingLoader');
-      const foundContainer = document.getElementById('foundRecordContainer');
-      const notFoundContainer = document.getElementById('notFoundContainer');
-
-      const cnicValue = inputEl.value.trim();
-
-      // Validation
-      if (!cnicValue) {
-        errorEl.textContent = 'Please enter your CNIC Number without dashes.';
-        errorEl.classList.remove('hidden');
-        inputEl.focus();
-        return;
-      }
-
-      if (cnicValue.length !== 13) {
-        errorEl.textContent = 'CNIC Number must be exactly 13 digits without dashes (e.g. 3310573657657).';
-        errorEl.classList.remove('hidden');
-        inputEl.focus();
-        return;
-      }
-
-      errorEl.classList.add('hidden');
-
-      if (searchTimer) {
-        clearTimeout(searchTimer);
-      }
-
-      // Show Searching state first while hiding previous results
-      resultSection.classList.remove('hidden');
-      foundContainer.classList.add('hidden');
-      notFoundContainer.classList.add('hidden');
-      searchingLoader.classList.remove('hidden');
-
-      searchTimer = setTimeout(() => {
-        searchingLoader.classList.add('hidden');
-
-        // Lookup in Backend Store
-        const records = getRecords();
-        const match = records.find(r => r.cnic === cnicValue);
-
-        if (match) {
-          document.getElementById('res-cnic').textContent = match.cnic;
-          document.getElementById('res-name').textContent = match.name;
-          document.getElementById('res-fatherName').textContent = match.fatherName;
-          document.getElementById('res-address').textContent = match.address;
-          document.getElementById('res-licenseNumber').textContent = match.licenseNumber;
-          document.getElementById('res-dob').textContent = match.dob;
-          document.getElementById('res-bloodGroup').textContent = match.bloodGroup || 'N/A';
-          document.getElementById('res-category').textContent = match.category;
-          document.getElementById('res-issueDate').textContent = match.issueDate;
-          document.getElementById('res-expiryDate').textContent = match.expiryDate;
-
-          notFoundContainer.classList.add('hidden');
-          foundContainer.classList.remove('hidden');
-        } else {
-          document.getElementById('notFoundCnicText').textContent = cnicValue;
-          foundContainer.classList.add('hidden');
-          notFoundContainer.classList.remove('hidden');
-        }
-      }, 800);
+    function resetSampleDatabase() {
+      saveRecords([...DEFAULT_RECORDS]);
+      renderAdminRecordsTable();
+      showAdminToast('Default sample database restored.');
     }
 
-    function clearSearchResult() {
-      if (searchTimer) {
-        clearTimeout(searchTimer);
-      }
-      document.getElementById('cnicInput').value = '';
-      document.getElementById('searchingLoader').classList.add('hidden');
-      document.getElementById('resultSection').classList.add('hidden');
-      document.getElementById('inputErrorMsg').classList.add('hidden');
-      document.getElementById('cnicInput').focus();
-    }
-
-    function quickFillSample(cnic) {
-      switchView('public');
-      const inputEl = document.getElementById('cnicInput');
-      inputEl.value = cnic;
-      document.getElementById('verificationForm').dispatchEvent(new Event('submit'));
-    }
-
-    // Admin Authentication & Modal Controls
-    function isAdminAuthenticated() {
-      return sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true';
-    }
-
-    function openAdminAccess() {
-      if (isAdminAuthenticated()) {
-        switchView('admin');
-      } else {
-        toggleLoginModal(true);
-      }
-    }
-
-    function toggleLoginModal(open) {
-      const modal = document.getElementById('adminLoginModal');
-      const errorBox = document.getElementById('loginErrorBox');
+    function toggleDrawer(open) {
+      const backdrop = document.getElementById('navDrawerBackdrop');
+      const drawer = document.getElementById('navDrawer');
       if (open) {
-        errorBox.classList.add('hidden');
-        document.getElementById('loginUsername').value = '';
-        document.getElementById('loginPassword').value = '';
-        modal.classList.remove('hidden');
-        setTimeout(() => document.getElementById('loginUsername').focus(), 50);
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('hidden');
       } else {
-        modal.classList.add('hidden');
+        backdrop.classList.add('hidden');
+        drawer.classList.add('hidden');
       }
     }
 
-    function handleAdminLoginSubmit(event) {
-      event.preventDefault();
-      const user = document.getElementById('loginUsername').value.trim();
-      const pass = document.getElementById('loginPassword').value.trim();
-      const errorBox = document.getElementById('loginErrorBox');
+    function switchView(view) {
+      const publicView = document.getElementById('publicVerificationView');
+      const adminView = document.getElementById('adminBackendView');
 
-      if (user === 'asadullah' && pass === 'Khan4000p') {
+      if (view === 'admin') {
+        if (sessionStorage.getItem(ADMIN_AUTH_KEY) !== 'true') {
+          openAdminLoginModal();
+          return;
+        }
+        publicView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        renderAdminRecordsTable();
+      } else {
+        adminView.classList.add('hidden');
+        publicView.classList.remove('hidden');
+      }
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('adminLoginError').classList.add('hidden');
+      document.getElementById('adminLoginModal').classList.remove('hidden');
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.add('hidden');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('adminUserInput').value.trim();
+      const p = document.getElementById('adminPassInput').value;
+      const errEl = document.getElementById('adminLoginError');
+
+      if (u === 'admin' && p === 'dlim123') {
         sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
-        toggleLoginModal(false);
+        closeAdminLoginModal();
         switchView('admin');
       } else {
-        errorBox.classList.remove('hidden');
+        errEl.textContent = 'Invalid admin username or password.';
+        errEl.classList.remove('hidden');
       }
     }
 
     function handleAdminLogout() {
       sessionStorage.removeItem(ADMIN_AUTH_KEY);
+      resetAdminForm();
       switchView('public');
     }
 
-    // View Switcher ('public' vs 'admin')
-    function switchView(viewName) {
-      const publicView = document.getElementById('publicVerificationView');
-      const adminView = document.getElementById('adminBackendView');
+    let searchTimeout = null;
 
-      if (viewName === 'admin') {
-        if (!isAdminAuthenticated()) {
-          toggleLoginModal(true);
-          return;
-        }
-        publicView.classList.add('hidden');
-        adminView.classList.remove('hidden');
-        renderAdminTable();
-      } else {
-        adminView.classList.add('hidden');
-        publicView.classList.remove('hidden');
+    function handleVerifySubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('cnicInput');
+      const errorMsg = document.getElementById('inputErrorMsg');
+      const cnic = input.value.trim();
+
+      if (!cnic) {
+        errorMsg.textContent = 'Please enter a CNIC number.';
+        errorMsg.classList.remove('hidden');
+        return;
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Slide-Out Drawer Controls
-    function toggleDrawer(open) {
-      const wrapper = document.getElementById('navDrawerWrapper');
-      const backdrop = document.getElementById('drawerBackdrop');
-      const panel = document.getElementById('drawerPanel');
-
-      if (open) {
-        wrapper.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          backdrop.classList.remove('opacity-0');
-          panel.classList.remove('translate-x-full');
-        });
-      } else {
-        backdrop.classList.add('opacity-0');
-        panel.classList.add('translate-x-full');
-        setTimeout(() => {
-          wrapper.classList.add('hidden');
-        }, 260);
-      }
-    }
-
-    // Admin CRUD Operations
-    function handleSaveRecord(event) {
-      event.preventDefault();
-      const originalCnic = document.getElementById('editOriginalCnic').value.trim();
-      const cnic = document.getElementById('adm-cnic').value.trim();
-
       if (cnic.length !== 13) {
-        showAdminToast('Error: CNIC must be exactly 13 digits.', true);
+        errorMsg.textContent = 'CNIC number must be exactly 13 digits without dashes.';
+        errorMsg.classList.remove('hidden');
         return;
       }
 
-      const newRecord = {
+      errorMsg.classList.add('hidden');
+
+      const resultSection = document.getElementById('resultSection');
+      const loader = document.getElementById('searchingLoader');
+      const foundBox = document.getElementById('foundRecordContainer');
+      const notFoundBox = document.getElementById('notFoundContainer');
+
+      resultSection.classList.remove('hidden');
+      foundBox.classList.add('hidden');
+      notFoundBox.classList.add('hidden');
+      loader.classList.remove('hidden');
+
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        loader.classList.add('hidden');
+        const records = loadRecords();
+        const match = records.find(r => String(r.cnic).trim() === cnic);
+
+        if (match) {
+          document.getElementById('res-cnic').textContent = match.cnic || '';
+          document.getElementById('res-name').textContent = match.name || '';
+          document.getElementById('res-fatherName').textContent = match.fatherName || '';
+          document.getElementById('res-address').textContent = match.address || '';
+          document.getElementById('res-licenseNumber').textContent = match.licenseNumber || '';
+          document.getElementById('res-dob').textContent = match.dob || '';
+          document.getElementById('res-bloodGroup').textContent = match.bloodGroup || 'N/A';
+          document.getElementById('res-category').textContent = match.category || '';
+          document.getElementById('res-issueDate').textContent = match.issueDate || '';
+          document.getElementById('res-expiryDate').textContent = match.expiryDate || '';
+          foundBox.classList.remove('hidden');
+        } else {
+          document.getElementById('notFoundCnicText').textContent = cnic;
+          notFoundBox.classList.remove('hidden');
+        }
+      }, 650);
+    }
+
+    function clearSearchResult() {
+      document.getElementById('cnicInput').value = '';
+      document.getElementById('inputErrorMsg').classList.add('hidden');
+      document.getElementById('resultSection').classList.add('hidden');
+      document.getElementById('foundRecordContainer').classList.add('hidden');
+      document.getElementById('notFoundContainer').classList.add('hidden');
+    }
+
+    function showAdminToast(msg) {
+      const toast = document.getElementById('adminToast');
+      document.getElementById('adminToastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+    }
+
+    function resetAdminForm() {
+      document.getElementById('adminRecordForm').reset();
+      document.getElementById('editOriginalCnic').value = '';
+      document.getElementById('adm-category').value = 'M.CYCLE+M.CAR/JEEP ONLY';
+      document.getElementById('adm-bloodGroup').value = 'N/A';
+      document.getElementById('formModeTitle').textContent = 'Add New License Record';
+      document.getElementById('saveRecordBtn').textContent = 'Save Record to Database';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    function handleSaveRecord(e) {
+      e.preventDefault();
+      const cnic = document.getElementById('adm-cnic').value.trim();
+      if (cnic.length !== 13) {
+        alert('CNIC must be exactly 13 digits.');
+        return;
+      }
+
+      const record = {
         cnic,
-        licenseNumber: document.getElementById('adm-licenseNumber').value.trim(),
         name: document.getElementById('adm-name').value.trim(),
         fatherName: document.getElementById('adm-fatherName').value.trim(),
         address: document.getElementById('adm-address').value.trim(),
+        licenseNumber: document.getElementById('adm-licenseNumber').value.trim(),
         dob: document.getElementById('adm-dob').value.trim(),
         bloodGroup: document.getElementById('adm-bloodGroup').value,
         category: document.getElementById('adm-category').value.trim(),
@@ -1133,148 +1268,102 @@
         expiryDate: document.getElementById('adm-expiryDate').value.trim()
       };
 
-      let records = getRecords();
+      const editOriginal = document.getElementById('editOriginalCnic').value;
+      let records = loadRecords();
 
-      if (originalCnic) {
-        records = records.filter(r => r.cnic !== originalCnic && r.cnic !== cnic);
-        records.unshift(newRecord);
-        showAdminToast(`Updated license record for ${newRecord.name} (${cnic}).`);
+      if (editOriginal) {
+        records = records.map(r => (r.cnic === editOriginal ? record : r));
+        showAdminToast(`Updated record for CNIC ${cnic}.`);
       } else {
-        records = records.filter(r => r.cnic !== cnic);
-        records.unshift(newRecord);
-        showAdminToast(`Added new license record for ${newRecord.name} (${cnic}).`);
+        const exists = records.some(r => r.cnic === cnic);
+        if (exists) {
+          alert(`A record with CNIC ${cnic} already exists. Edit it from the table instead.`);
+          return;
+        }
+        records.unshift(record);
+        showAdminToast(`Added new record for CNIC ${cnic}.`);
       }
 
       saveRecords(records);
       resetAdminForm();
+      renderAdminRecordsTable();
     }
 
-    function editRecord(cnic) {
-      const records = getRecords();
-      const rec = records.find(r => r.cnic === cnic);
-      if (!rec) return;
+    function editRecordByCnic(cnic) {
+      const records = loadRecords();
+      const r = records.find(item => item.cnic === cnic);
+      if (!r) return;
 
-      document.getElementById('editOriginalCnic').value = rec.cnic;
-      document.getElementById('adm-cnic').value = rec.cnic;
-      document.getElementById('adm-licenseNumber').value = rec.licenseNumber;
-      document.getElementById('adm-name').value = rec.name;
-      document.getElementById('adm-fatherName').value = rec.fatherName;
-      document.getElementById('adm-address').value = rec.address;
-      document.getElementById('adm-dob').value = rec.dob;
-      document.getElementById('adm-bloodGroup').value = rec.bloodGroup || 'N/A';
-      document.getElementById('adm-category').value = rec.category;
-      document.getElementById('adm-issueDate').value = rec.issueDate;
-      document.getElementById('adm-expiryDate').value = rec.expiryDate;
+      document.getElementById('editOriginalCnic').value = r.cnic;
+      document.getElementById('adm-cnic').value = r.cnic;
+      document.getElementById('adm-name').value = r.name;
+      document.getElementById('adm-fatherName').value = r.fatherName;
+      document.getElementById('adm-address').value = r.address;
+      document.getElementById('adm-licenseNumber').value = r.licenseNumber;
+      document.getElementById('adm-dob').value = r.dob;
+      document.getElementById('adm-bloodGroup').value = r.bloodGroup || 'N/A';
+      document.getElementById('adm-category').value = r.category;
+      document.getElementById('adm-issueDate').value = r.issueDate;
+      document.getElementById('adm-expiryDate').value = r.expiryDate;
 
-      document.getElementById('formModeTitle').textContent = `Editing Record: ${rec.cnic}`;
+      document.getElementById('formModeTitle').textContent = `Edit Record (${r.cnic})`;
       document.getElementById('saveRecordBtn').textContent = 'Update Record';
       document.getElementById('cancelEditBtn').classList.remove('hidden');
-      document.getElementById('adm-cnic').focus();
     }
 
-    function deleteRecord(cnic) {
-      let records = getRecords();
-      records = records.filter(r => r.cnic !== cnic);
+    function deleteRecordByCnic(cnic) {
+      if (!confirm(`Delete record for CNIC ${cnic}?`)) return;
+      const records = loadRecords().filter(r => r.cnic !== cnic);
       saveRecords(records);
+      renderAdminRecordsTable();
       showAdminToast(`Deleted record for CNIC ${cnic}.`);
     }
 
-    function resetAdminForm() {
-      document.getElementById('adminRecordForm').reset();
-      document.getElementById('editOriginalCnic').value = '';
-      document.getElementById('adm-category').value = 'M.CYCLE+M.CAR/JEEP ONLY';
-      document.getElementById('formModeTitle').textContent = 'Add New License Record';
-      document.getElementById('saveRecordBtn').textContent = 'Save Record to Database';
-      document.getElementById('cancelEditBtn').classList.add('hidden');
-    }
-
-    function resetDefaultDatabase() {
-      saveRecords([...DEFAULT_RECORDS]);
-      resetAdminForm();
-      showAdminToast('Database reset to default record.');
-    }
-
-    function showAdminToast(message, isError = false) {
-      const toast = document.getElementById('adminToast');
-      const msgEl = document.getElementById('adminToastMsg');
-      msgEl.textContent = message;
-      toast.className = `mt-4 px-4 py-3 rounded-lg border text-sm font-medium flex items-center justify-between ${
-        isError ? 'bg-red-50 border-red-200 text-red-700' : 'bg-green-50 border-green-200 text-[#155227]'
-      }`;
-      toast.classList.remove('hidden');
-    }
-
-    function renderAdminTable() {
+    function renderAdminRecordsTable() {
       const tbody = document.getElementById('adminRecordsTbody');
-      const countBadge = document.getElementById('recordCountBadge');
-      const query = (document.getElementById('adminSearchFilter')?.value || '').toLowerCase().trim();
+      const filter = (document.getElementById('adminSearchFilter')?.value || '').toLowerCase().trim();
+      const records = loadRecords();
 
-      const allRecords = getRecords();
-      const filtered = allRecords.filter(r =>
-        r.cnic.includes(query) ||
-        r.name.toLowerCase().includes(query) ||
-        r.licenseNumber.toLowerCase().includes(query) ||
-        r.address.toLowerCase().includes(query)
-      );
+      document.getElementById('recordCount').textContent = records.length;
 
-      countBadge.textContent = allRecords.length;
+      const filtered = filter
+        ? records.filter(r =>
+            (r.cnic || '').toLowerCase().includes(filter) ||
+            (r.name || '').toLowerCase().includes(filter) ||
+            (r.licenseNumber || '').toLowerCase().includes(filter)
+          )
+        : records;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="4" class="py-8 text-center text-gray-500">
-              No matching license records found.
-            </td>
-          </tr>
-        `;
+        tbody.innerHTML = `<tr><td colspan="5" style="padding:20px; text-align:center; color:#9ca3af;">No matching records found.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(rec => `
-        <tr class="hover:bg-gray-50/80 transition-colors">
-          <td class="py-3 px-3 align-top">
-            <div class="font-mono font-bold text-gray-900">${rec.cnic}</div>
-            <div class="text-[11px] text-[#155227] font-semibold mt-0.5">${rec.licenseNumber}</div>
-          </td>
-          <td class="py-3 px-3 align-top">
-            <div class="font-semibold text-gray-900">${rec.name}</div>
-            <div class="text-[11px] text-gray-500">S/O: ${rec.fatherName}</div>
-            <div class="text-[11px] text-gray-500 mt-0.5 line-clamp-1">${rec.category}</div>
-          </td>
-          <td class="py-3 px-3 align-top whitespace-nowrap">
-            <div class="text-[11px] text-gray-600"><span class="font-medium">Issued:</span> ${rec.issueDate}</div>
-            <div class="text-[11px] text-gray-600"><span class="font-medium">Expiry:</span> ${rec.expiryDate}</div>
-          </td>
-          <td class="py-3 px-3 align-top text-right whitespace-nowrap">
-            <div class="inline-flex flex-col sm:flex-row gap-1.5 justify-end">
-              <button
-                onclick="quickFillSample('${rec.cnic}')"
-                class="px-2.5 py-1 text-[11px] font-semibold bg-green-50 text-[#155227] hover:bg-green-100 border border-green-200 rounded transition-colors"
-              >
-                Verify Live
-              </button>
-              <button
-                onclick="editRecord('${rec.cnic}')"
-                class="px-2.5 py-1 text-[11px] font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 rounded transition-colors"
-              >
-                Edit
-              </button>
-              <button
-                onclick="deleteRecord('${rec.cnic}')"
-                class="px-2.5 py-1 text-[11px] font-semibold bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 rounded transition-colors"
-              >
-                Delete
-              </button>
-            </div>
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td style="font-family:monospace; font-weight:600;">${escapeHtml(r.cnic)}</td>
+          <td>${escapeHtml(r.name)}</td>
+          <td style="font-family:monospace;">${escapeHtml(r.licenseNumber)}</td>
+          <td>${escapeHtml(r.expiryDate)}</td>
+          <td style="text-align:right; white-space:nowrap;">
+            <button type="button" onclick="editRecordByCnic('${escapeJs(r.cnic)}')" style="padding:4px 8px; font-size:11px; font-weight:600; color:#1d4ed8; background:#eff6ff; border:none; border-radius:4px; cursor:pointer; margin-right:4px;">Edit</button>
+            <button type="button" onclick="deleteRecordByCnic('${escapeJs(r.cnic)}')" style="padding:4px 8px; font-size:11px; font-weight:600; color:#b91c1c; background:#fef2f2; border:none; border-radius:4px; cursor:pointer;">Delete</button>
           </td>
         </tr>
       `).join('');
     }
 
-    // Initialize on load
-    window.addEventListener('DOMContentLoaded', () => {
-      getRecords();
-    });
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
   </script>
 </body>
 </html>
